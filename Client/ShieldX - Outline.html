@@ -1,0 +1,558 @@
+<!DOCTYPE html><html data-src-ver="e756104b" lang="en"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ShieldX — Chevron</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+    <style>
+      :root {
+        --graphite: #141416;
+        --graphite-2: #26262A;
+        --offwhite: #F5F5F2;
+        --emerald: #3EA574;
+        --emerald-2: #6BC097;
+        --fog: #E6E6E2;
+        --rule-dark: rgba(245, 245, 242, 0.1);
+        --rule-light: rgba(20, 20, 22, 0.1);
+        --subtle-dark: rgba(245, 245, 242, 0.55);
+        --subtle-light: rgba(20, 20, 22, 0.55);
+      }
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: var(--offwhite);
+        color: var(--graphite);
+        font-family: "Inter Tight", Inter, system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .page {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 72px 56px 96px;
+      }
+      .mono {
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 11px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+      .eyebrow {
+        color: var(--emerald);
+        margin-bottom: 24px;
+      }
+      h1 {
+        font-size: 56px;
+        font-weight: 500;
+        letter-spacing: -0.03em;
+        line-height: 1.02;
+        margin: 0 0 16px;
+        max-width: 820px;
+      }
+      .lede {
+        font-size: 18px;
+        color: var(--subtle-light);
+        max-width: 640px;
+        line-height: 1.5;
+        margin: 0 0 56px;
+      }
+
+      /* ----- grid ----- */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 20px;
+      }
+      .hero {
+        grid-column: span 12;
+        background: var(--graphite);
+        border-radius: 16px;
+        padding: 80px 72px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+        min-height: 420px;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(ellipse 800px 400px at 50% 120%, rgba(61, 95, 217, 0.18), transparent 60%);
+        pointer-events: none;
+      }
+      .hero .lockup { position: relative; z-index: 1; }
+      .hero-meta {
+        position: absolute;
+        top: 24px;
+        left: 32px;
+        right: 32px;
+        display: flex;
+        justify-content: space-between;
+        color: var(--subtle-dark);
+      }
+
+      /* ----- lockup ----- */
+      .lockup {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+      }
+      .wordmark {
+        font-weight: 500;
+        letter-spacing: -0.03em;
+        line-height: 1;
+        display: flex;
+        align-items: baseline;
+      }
+      .wordmark .x {
+        font-weight: 700;
+        color: var(--emerald);
+      }
+      .wordmark-lg   { font-size: 88px; }
+      .wordmark-md   { font-size: 52px; }
+      .wordmark-sm   { font-size: 32px; }
+
+      .on-dark   { color: var(--offwhite); }
+      .on-light  { color: var(--graphite); }
+
+      /* ----- cells ----- */
+      .cell {
+        border-radius: 12px;
+        padding: 28px;
+        position: relative;
+        min-height: 220px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .cell.dark  { background: var(--graphite); color: var(--offwhite); }
+      .cell.light { background: var(--offwhite); border: 1px solid var(--rule-light); }
+      .cell.emerald{ background: var(--emerald); color: var(--offwhite); }
+      .cell .meta-row {
+        display: flex;
+        justify-content: space-between;
+      }
+      .cell .meta-row.dark-text  { color: var(--subtle-dark); }
+      .cell .meta-row.light-text { color: var(--subtle-light); }
+
+      .col-6 { grid-column: span 6; }
+      .col-4 { grid-column: span 4; }
+      .col-3 { grid-column: span 3; }
+
+      /* ----- sections ----- */
+      section { margin-top: 96px; }
+      .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 28px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--rule-light);
+      }
+      .section-header h2 {
+        font-size: 28px;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+        margin: 0;
+      }
+      .section-header .mono { color: var(--subtle-light); }
+
+      /* ----- scale strip ----- */
+      .scale-strip {
+        grid-column: span 12;
+        background: var(--graphite);
+        border-radius: 12px;
+        padding: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        gap: 32px;
+      }
+      .scale-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+      }
+      .scale-item .mono { color: var(--subtle-dark); }
+
+      /* ----- color swatches ----- */
+      .swatch {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .swatch .chip {
+        height: 96px;
+        border-radius: 8px;
+        border: 1px solid var(--rule-light);
+      }
+      .swatch .name {
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: -0.01em;
+      }
+      .swatch .hex {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        color: var(--subtle-light);
+      }
+
+      /* ----- app icon / favicons ----- */
+      .icon-row {
+        grid-column: span 12;
+        display: flex;
+        gap: 24px;
+        flex-wrap: wrap;
+        align-items: flex-end;
+      }
+      .icon-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+      }
+      .icon-tile {
+        background: var(--graphite);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .icon-128 { width: 128px; height: 128px; border-radius: 28px; }
+      .icon-64  { width: 64px;  height: 64px;  border-radius: 14px; }
+      .icon-32  { width: 32px;  height: 32px;  border-radius: 8px; }
+      .icon-16  { width: 16px;  height: 16px;  border-radius: 4px; }
+
+      /* ----- do/don't ----- */
+      .rule-card {
+        grid-column: span 6;
+        border-radius: 12px;
+        padding: 28px;
+        background: #FBFBF9;
+        border: 1px solid var(--rule-light);
+        min-height: 220px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .rule-card.bad { background: #FBFBF9; }
+      .rule-card .tag {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        padding: 4px 8px;
+        border-radius: 4px;
+        width: fit-content;
+      }
+      .rule-card.good .tag { background: var(--emerald); color: var(--offwhite); }
+      .rule-card.bad  .tag { background: var(--graphite); color: var(--offwhite); }
+      .rule-card .preview {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+        background: var(--offwhite);
+        padding: 20px;
+      }
+      .rule-card .desc {
+        font-size: 13px;
+        color: var(--subtle-light);
+        line-height: 1.5;
+      }
+    </style>
+  </head>
+  <body style="cursor: crosshair;" data-cc-id="cc-1">
+    <div class="page">
+      <div class="mono eyebrow">ShieldX · Outline mark · v1.0</div>
+      <h1>Outline.</h1>
+      <p class="lede">
+        A lighter, more open mark. Stroke-based shield with a centered X and a signature
+        dot at the crossing — quieter, more precise, enterprise-calm.
+      </p>
+
+      <!-- HERO -->
+      <div class="grid">
+        <div class="hero">
+          <div class="hero-meta mono">
+            <span>Primary lockup</span>
+            <span>On graphite · #141416</span>
+          </div>
+          <div class="lockup">
+            <!-- Mark @ 140 -->
+            <svg width="140" height="140" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M32 5 L55 12.5 V32 C55 45.5 44.5 55 32 59 C19.5 55 9 45.5 9 32 V12.5 Z" fill="none" stroke="#F5F5F2" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M23 23 L41 41" stroke="#F5F5F2" stroke-width="3" stroke-linecap="round"/>
+            <path d="M41 23 L23 41" stroke="#F5F5F2" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="32" cy="32" r="2.4" fill="#3EA574"/>
+          </svg>
+            <div class="wordmark wordmark-lg on-dark">
+              <span>Shield</span><span class="x">X</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LOCKUPS -->
+      <section>
+        <div class="section-header">
+          <h2>Lockups</h2>
+          <span class="mono">On dark · On light · On accent</span>
+        </div>
+        <div class="grid">
+          <div class="cell dark col-4">
+            <div class="meta-row mono dark-text">
+              <span>Graphite</span><span>#141416</span>
+            </div>
+            <div class="lockup">
+              <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M32 5 L55 12.5 V32 C55 45.5 44.5 55 32 59 C19.5 55 9 45.5 9 32 V12.5 Z" fill="none" stroke="#F5F5F2" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M23 23 L41 41" stroke="#F5F5F2" stroke-width="3" stroke-linecap="round"/>
+            <path d="M41 23 L23 41" stroke="#F5F5F2" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="32" cy="32" r="2.4" fill="#3EA574"/>
+          </svg>
+              <div class="wordmark wordmark-md on-dark">
+                <span>Shield</span><span class="x">X</span>
+              </div>
+            </div>
+            <div class="meta-row mono dark-text">
+              <span>Horizontal · primary</span><span>—</span>
+            </div>
+          </div>
+
+          <div class="cell light col-4">
+            <div class="meta-row mono light-text">
+              <span>Off-white</span><span>#F5F5F2</span>
+            </div>
+            <div class="lockup">
+              <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M32 5 L55 12.5 V32 C55 45.5 44.5 55 32 59 C19.5 55 9 45.5 9 32 V12.5 Z" fill="none" stroke="#141416" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M23 23 L41 41" stroke="#141416" stroke-width="3" stroke-linecap="round"/>
+            <path d="M41 23 L23 41" stroke="#141416" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="32" cy="32" r="2.4" fill="#3EA574"/>
+          </svg>
+              <div class="wordmark wordmark-md on-light">
+                <span>Shield</span><span class="x">X</span>
+              </div>
+            </div>
+            <div class="meta-row mono light-text">
+              <span>Horizontal · light</span><span>—</span>
+            </div>
+          </div>
+
+          <div class="cell emerald col-4">
+            <div class="meta-row mono" style="color: rgba(245,245,242,0.75);">
+              <span>Emerald</span><span>#3EA574</span>
+            </div>
+            <div class="lockup">
+              <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M32 5 L55 12.5 V32 C55 45.5 44.5 55 32 59 C19.5 55 9 45.5 9 32 V12.5 Z" fill="none" stroke="#F5F5F2" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M23 23 L41 41" stroke="#F5F5F2" stroke-width="3" stroke-linecap="round"/>
+            <path d="M41 23 L23 41" stroke="#F5F5F2" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="32" cy="32" r="2.4" fill="#F5F5F2"/>
+          </svg>
+              <div class="wordmark wordmark-md on-dark">
+                <span>Shield</span><span class="x" style="color: #F5F5F2;">X</span>
+              </div>
+            </div>
+            <div class="meta-row mono" style="color: rgba(245,245,242,0.75);">
+              <span>Horizontal · reversed</span><span>—</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCALE / MARK ONLY -->
+      <section>
+        <div class="section-header">
+          <h2>Mark at scale</h2>
+          <span class="mono">Min readable size 16px</span>
+        </div>
+        <div class="grid">
+          <div class="scale-strip">
+            <div class="scale-item">
+              <svg width="120" height="120" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M32 5 L55 12.5 V32 C55 45.5 44.5 55 32 59 C19.5 55 9 45.5 9 32 V12.5 Z" fill="none" stroke="#F5F5F2" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M23 23 L41 41" stroke="#F5F5F2" stroke-width="3" stroke-linecap="round"/>
+            <path d="M41 23 L23 41" stroke="#F5F5F2" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="32" cy="32" r="2.4" fill="#3EA574"/>
+          </svg>
+              <span class="mono">120 px</span>
+            </div>
+            <div class="scale-item">
+              <svg width="72" height="72" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M32 5 L55 12.5 V32 C55 45.5 44.5 55 32 59 C19.5 55 9 45.5 9 32 V12.5 Z" fill="none" stroke="#F5F5F2" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M23 23 L41 41" stroke="#F5F5F2" stroke-width="3" stroke-linecap="round"/>
+            <path d="M41 23 L23 41" stroke="#F5F5F2" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="32" cy="32" r="2.4" fill="#3EA574"/>
+          </svg>
+              <span class="mono">72 px</span>
+            </div>
+            <div class="scale-item">
+              <svg width="48" height="48" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M32 5 L55 12.5 V32 C55 45.5 44.5 55 32 59 C19.5 55 9 45.5 9 32 V12.5 Z" fill="none" stroke="#F5F5F2" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M23 23 L41 41" stroke="#F5F5F2" stroke-width="3" stroke-linecap="round"/>
+            <path d="M41 23 L23 41" stroke="#F5F5F2" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="32" cy="32" r="2.4" fill="#3EA574"/>
+          </svg>
+              <span class="mono">48 px</span>
+            </div>
+            <div class="scale-item">
+              <svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M32 5 L55 12.5 V32 C55 45.5 44.5 55 32 59 C19.5 55 9 45.5 9 32 V12.5 Z" fill="none" stroke="#F5F5F2" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M23 23 L41 41" stroke="#F5F5F2" stroke-width="3" stroke-linecap="round"/>
+            <path d="M41 23 L23 41" stroke="#F5F5F2" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="32" cy="32" r="2.4" fill="#3EA574"/>
+          </svg>
+              <span class="mono">32 px</span>
+            </div>
+            <div class="scale-item">
+              <svg width="16" height="16" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M32 5 L55 12.5 V32 C55 45.5 44.5 55 32 59 C19.5 55 9 45.5 9 32 V12.5 Z" fill="none" stroke="#F5F5F2" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M23 23 L41 41" stroke="#F5F5F2" stroke-width="3" stroke-linecap="round"/>
+            <path d="M41 23 L23 41" stroke="#F5F5F2" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="32" cy="32" r="2.4" fill="#3EA574"/>
+          </svg>
+              <span class="mono">16 px</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PALETTE -->
+      <section>
+        <div class="section-header">
+          <h2>Palette</h2>
+          <span class="mono">Enterprise · Trustworthy</span>
+        </div>
+        <div class="grid">
+          <div class="swatch col-3">
+            <div class="chip" style="background: #141416;"></div>
+            <div class="name">Graphite</div>
+            <div class="hex">#141416</div>
+          </div>
+          <div class="swatch col-3">
+            <div class="chip" style="background: #F5F5F2;"></div>
+            <div class="name">Off-white</div>
+            <div class="hex">#F5F5F2</div>
+          </div>
+          <div class="swatch col-3">
+            <div class="chip" style="background: #3EA574;"></div>
+            <div class="name">Emerald</div>
+            <div class="hex">#3EA574</div>
+          </div>
+          <div class="swatch col-3">
+            <div class="chip" style="background: #6BC097;"></div>
+            <div class="name">Emerald Light</div>
+            <div class="hex">#6BC097</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- APP ICONS -->
+      <section>
+        <div class="section-header">
+          <h2>App icon &amp; favicon</h2>
+          <span class="mono">128 · 64 · 32 · 16</span>
+        </div>
+        <div class="grid">
+          <div class="icon-row">
+            <div class="icon-card">
+              <div class="icon-tile icon-128">
+                <svg width="80" height="80" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M32 5 L55 12.5 V32 C55 45.5 44.5 55 32 59 C19.5 55 9 45.5 9 32 V12.5 Z" fill="none" stroke="#F5F5F2" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M23 23 L41 41" stroke="#F5F5F2" stroke-width="3" stroke-linecap="round"/>
+            <path d="M41 23 L23 41" stroke="#F5F5F2" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="32" cy="32" r="2.4" fill="#3EA574"/>
+          </svg>
+              </div>
+              <span class="mono" style="color: var(--subtle-light);">128 px</span>
+            </div>
+            <div class="icon-card">
+              <div class="icon-tile icon-64">
+                <svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M32 5 L55 12.5 V32 C55 45.5 44.5 55 32 59 C19.5 55 9 45.5 9 32 V12.5 Z" fill="none" stroke="#F5F5F2" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M23 23 L41 41" stroke="#F5F5F2" stroke-width="3" stroke-linecap="round"/>
+            <path d="M41 23 L23 41" stroke="#F5F5F2" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="32" cy="32" r="2.4" fill="#3EA574"/>
+          </svg>
+              </div>
+              <span class="mono" style="color: var(--subtle-light);">64 px</span>
+            </div>
+            <div class="icon-card">
+              <div class="icon-tile icon-32">
+                <svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M32 5 L55 12.5 V32 C55 45.5 44.5 55 32 59 C19.5 55 9 45.5 9 32 V12.5 Z" fill="none" stroke="#F5F5F2" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M23 23 L41 41" stroke="#F5F5F2" stroke-width="3" stroke-linecap="round"/>
+            <path d="M41 23 L23 41" stroke="#F5F5F2" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="32" cy="32" r="2.4" fill="#3EA574"/>
+          </svg>
+              </div>
+              <span class="mono" style="color: var(--subtle-light);">32 px</span>
+            </div>
+            <div class="icon-card">
+              <div class="icon-tile icon-16">
+                <svg width="12" height="12" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M32 5 L55 12.5 V32 C55 45.5 44.5 55 32 59 C19.5 55 9 45.5 9 32 V12.5 Z" fill="none" stroke="#F5F5F2" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M23 23 L41 41" stroke="#F5F5F2" stroke-width="3" stroke-linecap="round"/>
+            <path d="M41 23 L23 41" stroke="#F5F5F2" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="32" cy="32" r="2.4" fill="#3EA574"/>
+          </svg>
+              </div>
+              <span class="mono" style="color: var(--subtle-light);">16 px</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CLEAR SPACE / USAGE -->
+      <section>
+        <div class="section-header">
+          <h2>Usage</h2>
+          <span class="mono">Clear space = height of the shield tip</span>
+        </div>
+        <div class="grid">
+          <div class="rule-card good">
+            <span class="tag">Do</span>
+            <div class="preview">
+              <div class="lockup">
+                <svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M32 5 L55 12.5 V32 C55 45.5 44.5 55 32 59 C19.5 55 9 45.5 9 32 V12.5 Z" fill="none" stroke="#141416" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M23 23 L41 41" stroke="#141416" stroke-width="3" stroke-linecap="round"/>
+            <path d="M41 23 L23 41" stroke="#141416" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="32" cy="32" r="2.4" fill="#3EA574"/>
+          </svg>
+                <div class="wordmark on-light" style="font-size: 36px;">
+                  <span>Shield</span><span class="x">X</span>
+                </div>
+              </div>
+            </div>
+            <div class="desc">Keep generous clear space. Use emerald as the single accent — never paired with another saturated color.</div>
+          </div>
+          <div class="rule-card bad">
+            <span class="tag">Don't</span>
+            <div class="preview" style="background: linear-gradient(135deg, #ff6b9d, #ffd93d);">
+              <div class="lockup">
+                <svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true" style="transform: skewX(-12deg);">
+            <path d="M32 5 L55 12.5 V32 C55 45.5 44.5 55 32 59 C19.5 55 9 45.5 9 32 V12.5 Z" fill="none" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M23 23 L41 41" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+            <path d="M41 23 L23 41" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="32" cy="32" r="2.4" fill="#ffffff"/>
+          </svg>
+                <div class="wordmark" style="font-size: 36px; color: #fff; font-style: italic;">
+                  <span>Shield</span><span class="x">X</span>
+                </div>
+              </div>
+            </div>
+            <div class="desc">Don't skew, re-color, place on noisy backgrounds, or italicize the wordmark. Don't re-proportion the mark vs. wordmark.</div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

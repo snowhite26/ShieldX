@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(php artisan *)",
+      "Bash(npm run *)",
+      "Bash(php -l app/Http/Controllers/Admin/DashboardController.php)",
+      "Bash(php -l app/Http/Controllers/Manager/DashboardController.php)",
+      "Bash(php -l app/Http/Controllers/Employee/DashboardController.php)",
+      "Bash(php -l app/Http/Controllers/Admin/PhishingReportController.php)"
+    ]
+  }
+}

@@ -1,0 +1,539 @@
+ 
+ 
+CAHIER DES CHARGES 
+Projet de Fin d'Etudes en Informatique 
+ 
+Conception et Developpement d'une Plateforme 
+Digitale de Sensibilisation a la Cybersecurite 
+ 
+Auteur 
+Zakariae Asry & Salma Nejjam 
+Encadrant 
+M.Karim Tahiry 
+Etablissement 
+FSTS 
+Annee universitaire 
+2025 / 2026 
+Date 
+Avril 2026 
+ 
+ShieldX 
+Votre protection numerique, notre mission 
+ 
+ 
+ShieldX  |  Cahier des Charges 
+Plateforme de Sensibilisation a la Cybersecurite 
+Page 2 
+1. Introduction 
+1.1 Contexte du Projet 
+La cybersecurite est devenue l'un des enjeux majeurs des organisations modernes. Face a 
+l'augmentation exponentielle des cyberattaques — phishing, ransomwares, ingenierie 
+sociale — les entreprises sont de plus en plus exposees a des risques qui peuvent 
+compromettre leurs donnees, leur reputation et leur continuite d'activite. 
+ 
+Or, la grande majorite des incidents de securite informatique est directement liee a des 
+erreurs humaines : un employe qui clique sur un lien malveillant, qui utilise un mot de passe 
+trop faible, ou qui partage des informations sensibles sans precaution. La formation et la 
+sensibilisation des utilisateurs representent donc un levier strategique indispensable. 
+ 
+Dans ce contexte, le present projet de fin d'etudes propose la conception et le 
+developpement d'une plateforme digitale de sensibilisation a la cybersecurite, baptisee 
+ShieldX. Cette plateforme vise a fournir aux organisations un outil interactif, accessible et 
+efficace pour eduquer leurs collaborateurs aux bonnes pratiques de securite numerique. 
+ 
+1.2 Objectifs du Projet 
+Les objectifs de ce projet s'articulent autour de quatre axes principaux : 
+ 
+• 
+Sensibiliser les utilisateurs : Proposer des contenus pedagogiques varies (videos, 
+fiches pratiques, PDF) couvrant les principaux risques cyber et les bonnes pratiques 
+a adopter. 
+• 
+Evaluer les connaissances : Mettre en place un systeme de quiz avec correction 
+automatique permettant de mesurer la comprehension des utilisateurs apres chaque 
+module. 
+• 
+Suivre la progression : Fournir des tableaux de bord detailles permettant aux 
+managers de monitorer l'avancement de leurs equipes et d'identifier les lacunes. 
+• 
+Automatiser la gestion : Permettre aux administrateurs de creer des parcours de 
+formation obligatoires avec des echeances definies, et d'envoyer des rappels 
+automatiques aux utilisateurs en retard. 
+ 
+Ce projet s'inscrit dans une demarche academique de fin d'etudes en informatique, et vise a 
+produire une solution operationnelle, deployable en milieu professionnel reel. 
+ 
+ 
+ 
+ShieldX  |  Cahier des Charges 
+Plateforme de Sensibilisation a la Cybersecurite 
+Page 3 
+2. Description Generale du Systeme 
+2.1 Presentation de la Plateforme 
+ShieldX est une application web responsive dediee a la formation en cybersecurite au sein 
+des organisations. Elle permet de creer, de diffuser et de gerer des parcours de 
+sensibilisation complets, en combinant contenu theorique, evaluation pratique et suivi 
+individuel. 
+ 
+La plateforme est structuree autour de trois interfaces principales : 
+ 
+• 
+Interface Administrateur : Gestion globale de la plateforme (utilisateurs, modules, 
+statistiques, notifications). 
+• 
+Interface Manager : Tableau de bord de suivi des equipes, consultation des taux de 
+completion et des scores. 
+• 
+Interface Utilisateur (Employe) : Acces aux modules de formation, consultation des 
+contenus et realisation des quiz. 
+ 
+La plateforme integre egalement un chatbot intelligent alimente par l'API OpenAI, capable 
+de repondre aux questions des utilisateurs en matiere de cybersecurite en temps reel. 
+ 
+2.2 Public Cible 
+Profil 
+Role dans la plateforme 
+Acces 
+Administrateur 
+Gestion et supervision des 
+equipes 
+Toutes les fonctionnalites 
+Employe 
+Apprenants / Utilisateurs finaux 
+Modules, quiz, chatbot, 
+progression 
+ 
+ 
+ 
+ShieldX  |  Cahier des Charges 
+Plateforme de Sensibilisation a la Cybersecurite 
+Page 4 
+3. Fonctionnalites Principales 
+3.1 Authentification 
+• 
+Inscription et connexion securisee (email + mot de passe) 
+• 
+Gestion des roles : Administrateur, Manager, Employe 
+• 
+Reinitialisation du mot de passe par email 
+• 
+Protection des routes selon le role (middleware Laravel) 
+• 
+Sessions securisees avec expiration automatique 
+ 
+3.2 Gestion des Modules de Formation 
+• 
+Creation de modules par l'administrateur (titre, description, type, deadline) 
+• 
+Modules obligatoires avec date limite de completion 
+• 
+Modules optionnels librement accessibles par les employes 
+• 
+Association de ressources a chaque module (videos, PDF, fiches) 
+• 
+Activation/desactivation d'un module sans suppression 
+ 
+3.3 Consultation de Contenu 
+• 
+Lecture de videos directement dans la plateforme (player integre) 
+• 
+Telechargement et visualisation de fichiers PDF 
+• 
+Fiches de synthese consultables en ligne 
+• 
+Marquage automatique du contenu comme " lu " apres consultation 
+ 
+3.4 Quiz et Evaluation 
+• 
+Quiz associe a chaque module (QCM, vrai/faux, reponse unique) 
+• 
+Correction automatique a la soumission 
+• 
+Affichage du score obtenu et des reponses correctes 
+• 
+Nombre de tentatives configurable par l'administrateur 
+• 
+Seuil de reussite parametre (ex. : 70%) 
+ 
+3.5 Suivi de Progression 
+• 
+Taux de completion par module et par employe 
+• 
+Historique des quiz (date, score, tentatives) 
+• 
+Indicateur visuel de progression (barre de completion) 
+• 
+Statuts : Non commence / En cours / Complete / Echec 
+ 
+3.6 Tableau de Bord Manager 
+• 
+Vue synthetique de la progression de l'equipe 
+• 
+Graphiques interactifs via Chart.js (barres, camemberts, courbes) 
+• 
+Filtres par periode, par equipe ou par module 
+• 
+Identification des employes en retard sur les modules obligatoires 
+ShieldX  |  Cahier des Charges 
+Plateforme de Sensibilisation a la Cybersecurite 
+Page 5 
+• 
+Export des rapports en PDF ou CSV 
+ 
+3.7 Systeme de Notifications 
+• 
+Rappels automatiques aux employes avant l'echeance d'un module 
+• 
+Notifications en cas d'echec a un quiz (invitation a reprendre) 
+• 
+Alertes pour l'administrateur en cas d'anomalie ou de retard massif 
+• 
+Envoi par email et via notifications internes (cloche dans l'interface) 
+ 
+3.8 Chatbot Intelligent — OpenAI (Optionnel) 
+• 
+Interface de chat accessible depuis toutes les pages de la plateforme 
+• 
+Reponses contextualisees aux questions des utilisateurs en cybersecurite 
+• 
+Historique de la conversation conserve pendant la session active 
+• 
+Suggestions de modules pertinents selon les questions posees 
+• 
+Redirection vers les ressources de la plateforme si disponibles 
+ 
+3.9 Module Gaming (Optionnel) 
+• 
+Mini-jeux educatifs sur des scenarios de cybersecurite (phishing, mots de passe, 
+ingenierie sociale) 
+• 
+Systeme de points et de badges pour recompenser la progression 
+• 
+Classement entre collegues pour stimuler l'engagement 
+• 
+Scenarios interactifs : l'utilisateur doit identifier une tentative d'attaque 
+• 
+Statistiques de jeu integrees au tableau de bord manager 
+ 
+3.10 Simulation de Phishing (Option Bonus) 
+• 
+Envoi d'emails de phishing simules aux employes 
+• 
+Suivi des clics et des comportements 
+• 
+Rapport de sensibilisation apres la campagne 
+• 
+Redirection vers un module de formation en cas de clic 
+ 
+ 
+ 
+ShieldX  |  Cahier des Charges 
+Plateforme de Sensibilisation a la Cybersecurite 
+Page 6 
+4. Exigences Fonctionnelles 
+4.1 Gestion des Utilisateurs 
+L'administrateur doit pouvoir creer, modifier, suspendre et supprimer des comptes 
+utilisateurs. Chaque compte est associe a un role unique. L'attribution des roles doit etre 
+possible lors de la creation ou de la modification du profil. Le systeme doit empecher toute 
+action non autorisee via une gestion stricte des permissions. 
+ 
+4.2 Gestion des Modules 
+L'administrateur doit pouvoir creer un module en lui associant un titre, une description, un 
+type (obligatoire/optionnel), une deadline (pour les modules obligatoires), et des ressources 
+pedagogiques. La modification et la suppression des modules doivent etre accessibles a 
+tout moment. Les employes doivent voir clairement les modules qui leur sont assignes et 
+leur statut (a faire, en retard, complete). 
+ 
+4.3 Consultation de Contenu 
+Les ressources doivent etre accessibles directement depuis la fiche du module sans 
+telechargement obligatoire. La plateforme doit supporter les formats MP4 (video), PDF et 
+HTML (fiches). La progression de lecture doit etre sauvegardee automatiquement. 
+ 
+4.4 Quiz 
+Chaque quiz doit etre compose d'au minimum 5 questions. Les questions doivent etre 
+melangees de facon aleatoire a chaque tentative pour eviter la memorisation de l'ordre. Le 
+resultat doit etre calcule automatiquement des la soumission, et le score doit etre enregistre 
+dans la base de donnees. 
+ 
+4.5 Tableau de Bord et Statistiques 
+Le tableau de bord manager doit afficher en temps reel le taux global de completion de 
+l'equipe, le classement des modules les moins completel, et les employes en retard. Les 
+statistiques doivent etre exportables au format PDF ou CSV. 
+ 
+4.6 Chatbot 
+Le chatbot doit repondre en francais aux questions liees a la cybersecurite. Il doit etre 
+capable de reconnaître les questions hors sujet et de rediriger poliment l'utilisateur. 
+L'historique de la conversation doit etre accessible pendant toute la session active. 
+ 
+ 
+ 
+ShieldX  |  Cahier des Charges 
+Plateforme de Sensibilisation a la Cybersecurite 
+Page 7 
+5. Exigences Non Fonctionnelles 
+5.1 Securite 
+• 
+Hachage des mots de passe avec bcrypt (via Laravel) 
+• 
+Protection contre les attaques XSS, CSRF et injections SQL 
+• 
+Acces aux routes securise par middleware d'authentification 
+• 
+Communications chiffrees via HTTPS 
+• 
+Journalisation des actions sensibles (connexion, modification, suppression) 
+ 
+5.2 Performance 
+• 
+Temps de chargement des pages inferieur a 3 secondes 
+• 
+Gestion des fichiers volumineux par telechargement asynchrone 
+• 
+Optimisation des requetes SQL (index, relations Eloquent) 
+• 
+Mise en cache des ressources statiques 
+ 
+5.3 Ergonomie (UX/UI) 
+• 
+Interface intuitive ne necessitant pas de formation prealable 
+• 
+Navigation claire avec menu lateral et fil d'Ariane 
+• 
+Codes couleurs coherents : bleu (ShieldX) et orange (action) 
+• 
+Messages d'erreur explicites et guides utilisateur integres 
+ 
+5.4 Compatibilite et Responsivite 
+• 
+Application entierement responsive (mobile, tablette, desktop) 
+• 
+Compatible avec les navigateurs modernes : Chrome, Firefox, Safari, Edge 
+• 
+Adapte aux ecrans de 320px a 2560px de largeur 
+• 
+Design mobile-first avec Bootstrap 5 
+ 
+ 
+ 
+ShieldX  |  Cahier des Charges 
+Plateforme de Sensibilisation a la Cybersecurite 
+Page 8 
+6. Technologies Utilisees 
+6.1 Architecture Technique 
+La plateforme ShieldX repose sur une architecture MVC (Modele-Vue-Controleur) 
+implementee avec le framework Laravel, garantissant une separation claire des 
+responsabilites et une maintenabilite elevee du code. 
+ 
+Couche 
+Technologie 
+Role 
+Frontend 
+HTML5 / CSS3 
+Structure et mise en forme des pages 
+Frontend 
+Bootstrap 5 
+Framework CSS responsive 
+Frontend 
+JavaScript (ES6+) 
+Interactivite et appels AJAX 
+Frontend 
+Chart.js 
+Graphiques et visualisation de 
+donnees 
+Backend 
+Laravel 10 (PHP) 
+Framework MVC, routing, 
+authentification 
+Backend 
+Eloquent ORM 
+Gestion des modeles et des relations 
+Base de donnees 
+MySQL 8 
+Stockage et requetage des donnees 
+API Externe 
+OpenAI API 
+Alimentation du chatbot intelligent 
+Securite 
+Laravel Sanctum 
+Authentification et gestion des tokens 
+ 
+ 
+ 
+ShieldX  |  Cahier des Charges 
+Plateforme de Sensibilisation a la Cybersecurite 
+Page 9 
+7. Modelisation 
+7.1 Diagramme de Cas d'Utilisation 
+Le systeme ShieldX implique trois acteurs principaux interagissant avec differents cas 
+d'utilisation : 
+ 
+Acteur : Employe 
+• 
+S'inscrire / Se connecter 
+• 
+Consulter les modules de formation assigns 
+• 
+Visionner les contenus pedagogiques (videos, PDF, fiches) 
+• 
+Participer aux quiz et voir ses resultats 
+• 
+Suivre sa progression personnelle 
+• 
+Interagir avec le chatbot 
+• 
+Recevoir des notifications de rappel 
+ 
+Acteur : Manager 
+• 
+Consulter le tableau de bord de son equipe 
+• 
+Visualiser les statistiques de completion et de performance 
+• 
+Identifier les employes en retard 
+• 
+Exporter des rapports 
+ 
+Acteur : Administrateur 
+• 
+Gerer les comptes utilisateurs (CRUD) 
+• 
+Creer et gerer les modules de formation 
+• 
+Configurer les quiz (questions, seuil de reussite) 
+• 
+Parametrer les notifications automatiques 
+• 
+Acceder aux statistiques globales de la plateforme 
+• 
+Lancer des campagnes de simulation de phishing (option bonus) 
+ 
+7.2 Diagramme de Classes 
+Les principales entites du systeme et leurs relations sont les suivantes : 
+ 
+Classe 
+Attributs principaux 
+Relations 
+User 
+id, name, email, password, role 
+hasMany Module (via pivot), 
+hasMany QuizResult 
+Module 
+id, title, description, type, 
+deadline, is_active 
+hasMany Resource, hasOne 
+Quiz, belongsToMany User 
+Resource 
+id, module_id, type, title, 
+file_path 
+belongsTo Module 
+Quiz 
+id, module_id, pass_score, 
+max_attempts 
+hasMany Question, hasMany 
+QuizResult 
+ShieldX  |  Cahier des Charges 
+Plateforme de Sensibilisation a la Cybersecurite 
+Page 10 
+Question 
+id, quiz_id, text, type 
+hasMany Answer, belongsTo 
+Quiz 
+Answer 
+id, question_id, text, 
+is_correct 
+belongsTo Question 
+QuizResult 
+id, user_id, quiz_id, score, 
+passed_at 
+belongsTo User, belongsTo 
+Quiz 
+Notification 
+id, user_id, message, type, 
+read_at 
+belongsTo User 
+Progress 
+id, user_id, module_id, status, 
+completion_rate 
+belongsTo User, belongsTo 
+Module 
+ 
+ 
+ 
+ShieldX  |  Cahier des Charges 
+Plateforme de Sensibilisation a la Cybersecurite 
+Page 11 
+8. Planning du Projet 
+8.1 Methodologie 
+Le projet sera realise selon une approche iterative et incrementale, inspiree de la 
+methodologie Agile. Le developpement est decoupage en sprints de deux semaines, chacun 
+livrant un ensemble de fonctionnalites testables. 
+ 
+8.2 Etapes de Realisation 
+Phase Intitule 
+Livrables 
+1 
+Analyse et conception 
+Cahier des charges, diagrammes UML, maquettes UI/UX 
+(Figma) 
+2 
+Mise en place technique 
+Environnement Laravel, base de donnees MySQL, structure 
+MVC 
+3 
+Module authentification 
+Inscription, connexion, gestion des roles, middleware 
+4 
+Gestion des modules et 
+contenus 
+CRUD modules, upload ressources, lecteur video et PDF 
+5 
+Systeme de quiz 
+Creation quiz, QCM, correction automatique, enregistrement 
+scores 
+6 
+Suivi et tableau de bord 
+Progression utilisateur, dashboard manager, graphiques 
+Chart.js 
+7 
+Notifications et chatbot 
+Rappels email, notifications in-app, integration OpenAI 
+8 
+Module gaming (optionnel) 
+Mini-jeux educatifs, systeme de points, classement 
+9 
+Tests et corrections 
+Tests unitaires, tests d'integration, corrections des bugs 
+10 
+Deploiement et 
+documentation 
+Mise en production, documentation technique et utilisateur 
+ 
+ 
+ 
+ShieldX  |  Cahier des Charges 
+Plateforme de Sensibilisation a la Cybersecurite 
+Page 12 
+9. Conclusion 
+Ce cahier des charges definit le cadre complet pour la conception et le developpement de 
+ShieldX, une plateforme digitale de sensibilisation a la cybersecurite. Le projet repond a un 
+besoin reel et croissant des organisations : former et evaluer leurs collaborateurs face aux 
+risques numeriques de facon systematique, engageante et mesurable. 
+ 
+La solution proposee s'appuie sur des technologies eprouvees et modernes — Laravel, 
+MySQL, Bootstrap, OpenAI — et adopte une architecture robuste garantissant securite, 
+performance et evolutivite. L'integration d'un chatbot intelligent constitue une valeur ajoutee 
+differenciante, permettant un accompagnement personnalise de chaque utilisateur. 
+ 
+Le planning propose est realiste et bien structure, avec des etapes clairement definies et 
+des livrables mesurables a chaque phase. Le projet inclut egalement une option bonus 
+ambitieuse — la simulation de phishing — qui pourrait significativement renforcer l'impact 
+pedagogique de la plateforme. 
+ 
+En delivrant ShieldX, ce projet de fin d'etudes demontre la capacite a concevoir une solution 
+informatique complete, du besoin a l'implementation, en integrant les meilleures pratiques 
+du developpement logiciel moderne. 
+ 
+ 
+ShieldX — Votre protection numerique, notre mission 
+Projet de Fin d'Etudes | Informatique | 2025-2026 
+ 
